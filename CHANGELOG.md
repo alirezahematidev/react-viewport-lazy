@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- `preload()` of a `lazyInViewport` component no longer causes an unhandled rejection when the import fails
+  and nothing awaits it. Awaiting it still rejects.
+
 ## [0.1.0]
 
 First release.

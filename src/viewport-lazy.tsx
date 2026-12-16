@@ -289,7 +289,10 @@ export function ViewportLazy<C extends AnyComponent = AnyComponent>(
 export type LazyInViewportComponent<C extends AnyComponent> = ((
   props: ComponentProps<C>,
 ) => ReactElement) & {
-  /** Imports the module ahead of activation, for example on hover. */
+  /**
+   * Imports the module ahead of activation, for example on hover. Safe to call without
+   * awaiting: a failure is reported when the component renders, not as an unhandled rejection.
+   */
   preload: () => Promise<void>;
 };
 
@@ -313,9 +316,14 @@ export function lazyInViewport<C extends AnyComponent>(
     return createElement(ViewportLazy<AnyComponent>, { ...options, loader, componentProps: props });
   }
   return Object.assign(LazyInViewport, {
-    preload: () =>
-      getModule(loader, options)
+    preload: () => {
+      const loaded = getModule(loader, options)
         .load()
-        .then(() => undefined),
+        .then(() => undefined);
+      // Usually fired and forgotten (on hover): a failure must not surface as an unhandled
+      // rejection. Rendering imports again, and reports there. Awaiting it still rejects.
+      loaded.catch(() => {});
+      return loaded;
+    },
   });
 }

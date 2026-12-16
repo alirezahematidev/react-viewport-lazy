@@ -362,6 +362,21 @@ describe("lazyInViewport", () => {
   });
 });
 
+it("preload() does not leave an unhandled rejection, and still rejects when awaited", async () => {
+  const unhandled = vi.fn();
+  process.on("unhandledRejection", unhandled);
+  try {
+    const error = new Error("offline");
+    const LazyGreeting = lazyInViewport(() => Promise.reject(error));
+    void LazyGreeting.preload();
+    await expect(LazyGreeting.preload()).rejects.toBe(error);
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    expect(unhandled).not.toHaveBeenCalled();
+  } finally {
+    process.off("unhandledRejection", unhandled);
+  }
+});
+
 it("infers and checks component props", () => {
   const LazyGreeting = lazyInViewport(load);
   expectTypeOf(LazyGreeting).parameter(0).toEqualTypeOf<{ name: string }>();
