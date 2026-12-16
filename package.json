@@ -1,6 +1,6 @@
 {
   "name": "react-viewport-lazy",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Viewport-aware activation for React: defer rendering, code loading and data fetching until a section is near the viewport.",
   "keywords": [
     "code-splitting",
