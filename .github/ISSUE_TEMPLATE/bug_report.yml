@@ -1,0 +1,46 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If every section activates at once, check first that your `fallback` has roughly the size of the content: empty sections collapse and are all near the viewport. Inside a scrolling element, pass it as `root`.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: A link to a small project (StackBlitz, CodeSandbox or a repository), or code that can be run as is.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: react-viewport-lazy version
+    validations:
+      required: true
+  - type: input
+    id: react
+    attributes:
+      label: React version
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, and framework or bundler
+      placeholder: Safari 26, Next.js 16 with the App Router
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console output
+      description: The library logs hints in development. Include them, and any errors.
+      render: text

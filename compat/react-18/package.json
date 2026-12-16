@@ -1,0 +1,13 @@
+{
+  "name": "compat-react-18",
+  "private": true,
+  "description": "Installs React 18 (and every test dependency that peers on React) so the suite can run against it.",
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.7",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.3.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "swr": "^2.5.1"
+  }
+}

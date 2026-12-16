@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/alirezahematidev/react-viewport-lazy/security/advisories/new
+    about: Please report vulnerabilities privately, not in an issue.
+  - name: Documentation
+    url: https://github.com/alirezahematidev/react-viewport-lazy/tree/main/docs
+    about: API reference, recipes and architecture.

@@ -1,0 +1,25 @@
+# Publishes when a GitHub release is created, using npm trusted publishing (no token).
+# Set it up once on npmjs.com: package settings > Trusted publisher > this repository, release.yml.
+# npm only allows that for a package that exists, so publish the first version by hand.
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - run: npm publish # runs `pnpm check` first, through prepublishOnly

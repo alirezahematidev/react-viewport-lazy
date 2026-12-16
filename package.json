@@ -1,0 +1,125 @@
+{
+  "name": "react-viewport-lazy",
+  "version": "0.1.0",
+  "description": "Viewport-aware activation for React: defer rendering, code loading and data fetching until a section is near the viewport.",
+  "keywords": [
+    "code-splitting",
+    "defer",
+    "intersection-observer",
+    "lazy",
+    "nextjs",
+    "performance",
+    "react",
+    "ssr",
+    "suspense",
+    "viewport"
+  ],
+  "homepage": "https://github.com/alirezahematidev/react-viewport-lazy#readme",
+  "bugs": "https://github.com/alirezahematidev/react-viewport-lazy/issues",
+  "license": "MIT",
+  "author": "alirezahematidev (https://github.com/alirezahematidev)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alirezahematidev/react-viewport-lazy.git"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./query": {
+      "types": "./dist/query.d.ts",
+      "default": "./dist/query.js"
+    },
+    "./dom": {
+      "types": "./dist/dom.d.ts",
+      "default": "./dist/dom.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "typecheck": "tsc -p tsconfig.build.json && tsc -p tsconfig.json",
+    "lint": "oxlint --deny-warnings",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "vitest run --project react-19 --project react-18",
+    "test:watch": "vitest --project react-19",
+    "build:examples": "pnpm --filter \"./examples/*\" build",
+    "test:browser": "pnpm build && pnpm build:examples && vitest run --project browser",
+    "size": "size-limit",
+    "check:package": "publint --strict && attw --pack . --profile esm-only",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm size && pnpm check:package",
+    "bench": "node benchmarks/run.mjs",
+    "example:ecommerce": "pnpm build && pnpm --filter example-ecommerce dev",
+    "example:nextjs": "pnpm build && pnpm --filter example-nextjs dev",
+    "prepublishOnly": "pnpm check"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@size-limit/preset-small-lib": "^14.3.0",
+    "@tanstack/react-query": "^5.108.7",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.3.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "playwright-core": "^1.66.0",
+    "publint": "^0.3.25",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "size-limit": "^14.3.0",
+    "swr": "^2.5.1",
+    "tsdown": "^0.23.10",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "size-limit": [
+    {
+      "name": "everything in react-viewport-lazy",
+      "path": "dist/index.js",
+      "import": "*",
+      "limit": "3 kB"
+    },
+    {
+      "name": "useViewportActivation only",
+      "path": "dist/index.js",
+      "import": "{ useViewportActivation }",
+      "limit": "2 kB"
+    },
+    {
+      "name": "react-viewport-lazy/query",
+      "path": "dist/query.js",
+      "import": "*",
+      "limit": "2.75 kB"
+    },
+    {
+      "name": "react-viewport-lazy/dom",
+      "path": "dist/dom.js",
+      "import": "*",
+      "limit": "2.5 kB"
+    }
+  ],
+  "packageManager": "pnpm@12.4.1"
+}
