@@ -41,19 +41,26 @@ edge cases that are handled. Reading it first will save you time.
 - The mocked `IntersectionObserver` in `test/` places elements with `data-top` and `data-height`. Use `scrollTo` and
   `settle` to move around. Any observer left over after a test fails it.
 - Run `pnpm test:browser` as well if you change observing, loading or hydration.
-- Update `docs/` when behavior changes, and `CHANGELOG.md` when users will notice.
+- Update `docs/` when behavior changes, and add to "Unreleased" in `CHANGELOG.md` when users will notice.
 - Bundle size has a limit, checked by `pnpm check`. If you need to raise it, say why.
 - Keep each pull request to one change.
 
 ## Releasing
 
-For maintainers:
+For maintainers. Releases are made with [release-it](https://github.com/release-it/release-it), from an up-to-date `main`:
 
-1. Update the version in `package.json` and the entry in `CHANGELOG.md`, and merge.
-2. Publish a GitHub release with a tag such as `v0.2.0`. The
-   [release workflow](./.github/workflows/release.yml) runs all checks and publishes to npm.
+```sh
+GITHUB_TOKEN=$(gh auth token) pnpm release
+```
 
-The first version has to be published by hand. The comment at the top of the workflow explains the setup.
+It runs `pnpm check`, asks for the new version, moves the "Unreleased" entries of `CHANGELOG.md` under it, then commits,
+tags, pushes and creates the GitHub release. That starts the [release workflow](./.github/workflows/release.yml), which
+publishes to npm. Add `--dry-run` to see what would happen. Without a token, the GitHub release opens in your
+browser for you to submit.
+
+It pushes to `main` directly, which the [branch rules](./.github/rulesets/main.json) allow only for repository admins.
+
+The workflow needs an npm token that may publish the package, in the `NPM_TOKEN` repository secret.
 
 ## License
 

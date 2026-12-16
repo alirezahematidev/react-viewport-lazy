@@ -1,6 +1,6 @@
-# Publishes when a GitHub release is created, using npm trusted publishing (no token).
-# Set it up once on npmjs.com: package settings > Trusted publisher > this repository, release.yml.
-# npm only allows that for a package that exists, so publish the first version by hand.
+# Publishes to npm when a GitHub release is created, using the NPM_TOKEN repository secret.
+# `id-token` is for provenance, which links the package on npm to the commit and workflow run.
+# A version that is on npm already is skipped.
 name: Release
 
 on:
@@ -22,4 +22,13 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
-      - run: npm publish # runs `pnpm check` first, through prepublishOnly
+      - name: Publish # runs `pnpm check` first, through prepublishOnly
+        run: |
+          package=$(node -p 'const p = require("./package.json"); `${p.name}@${p.version}`')
+          if [ -n "$(npm view "$package" version 2>/dev/null)" ]; then
+            echo "$package is already on npm"
+          else
+            npm publish --provenance
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
